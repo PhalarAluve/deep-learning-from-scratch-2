@@ -66,14 +66,14 @@ class Softmax:
 class SoftmaxWithLoss:
     def __init__(self):
         self.params, self.grads = [], []
-        self.y = None  # softmaxの出力
-        self.t = None  # 教師ラベル
+        self.y = None  # output of softmax
+        self.t = None  # target label
 
     def forward(self, x, t):
         self.t = t
         self.y = softmax(x)
 
-        # 教師ラベルがone-hotベクトルの場合、正解のインデックスに変換
+        # if target label is one-hot encoded, tranfer it to the index of true label
         if self.t.size == self.y.size:
             self.t = self.t.argmax(axis=1)
 
@@ -110,8 +110,8 @@ class SigmoidWithLoss:
     def __init__(self):
         self.params, self.grads = [], []
         self.loss = None
-        self.y = None  # sigmoidの出力
-        self.t = None  # 教師データ
+        self.y = None  # output of sigmoid
+        self.t = None  # target
 
     def forward(self, x, t):
         self.t = t
